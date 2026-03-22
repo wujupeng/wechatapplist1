@@ -139,20 +139,25 @@ export function Home() {
                       
                       <div className="flex items-center gap-2 text-sm">
                         <div className="flex gap-1">
-                          {ticket.redBalls.map((ball, i) => (
+                          {ticket.frontBalls.map((ball, i) => (
                             <span 
                               key={i}
-                              className="w-6 h-6 flex items-center justify-center bg-red-600 text-white rounded-full text-xs"
+                              className="w-6 h-6 flex items-center justify-center bg-blue-600 text-white rounded-full text-xs"
                             >
                               {ball}
                             </span>
                           ))}
                         </div>
-                        <span 
-                          className="w-6 h-6 flex items-center justify-center bg-blue-600 text-white rounded-full text-xs"
-                        >
-                          {ticket.blueBall}
-                        </span>
+                        <div className="flex gap-1">
+                          {ticket.backBalls.map((ball, i) => (
+                            <span 
+                              key={i}
+                              className="w-6 h-6 flex items-center justify-center bg-amber-500 text-white rounded-full text-xs"
+                            >
+                              {ball}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                       
                       {ticket.prize && (

@@ -6,16 +6,16 @@ let drawResults: DrawResult[] = [
   {
     id: "1",
     date: "2026-03-21",
-    period: "2026032",
-    redBalls: [3, 8, 15, 22, 27, 31],
-    blueBall: 12,
+    period: "2026029",
+    frontBalls: [3, 5, 17, 33, 35],
+    backBalls: [5, 7],
   },
   {
     id: "2",
-    date: "2026-03-19",
-    period: "2026031",
-    redBalls: [5, 12, 18, 23, 28, 33],
-    blueBall: 8,
+    date: "2026-03-18",
+    period: "2026028",
+    frontBalls: [15, 27, 29, 30, 34],
+    backBalls: [1, 10],
   },
 ];
 

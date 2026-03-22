@@ -129,20 +129,25 @@ export function TicketDetail() {
             <div className="text-sm text-gray-500 mb-2">购买号码</div>
             <div className="flex items-center gap-2">
               <div className="flex gap-1">
-                {ticket.redBalls.map((ball, i) => (
+                {ticket.frontBalls.map((ball, i) => (
                   <span 
                     key={i}
-                    className="w-10 h-10 flex items-center justify-center bg-red-600 text-white rounded-full shadow-md"
+                    className="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-full shadow-md"
                   >
                     {ball}
                   </span>
                 ))}
               </div>
-              <span 
-                className="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-full shadow-md"
-              >
-                {ticket.blueBall}
-              </span>
+              <div className="flex gap-1">
+                {ticket.backBalls.map((ball, i) => (
+                  <span 
+                    key={i}
+                    className="w-10 h-10 flex items-center justify-center bg-amber-500 text-white rounded-full shadow-md"
+                  >
+                    {ball}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -174,12 +179,12 @@ export function TicketDetail() {
               </div>
               <div className="flex items-center gap-2">
                 <div className="flex gap-1">
-                  {latestDraw.redBalls.map((ball, i) => (
+                  {latestDraw.frontBalls.map((ball, i) => (
                     <span 
                       key={i}
                       className={`w-10 h-10 flex items-center justify-center rounded-full shadow-md ${
-                        ticket.redBalls.includes(ball)
-                          ? "bg-red-600 text-white ring-2 ring-yellow-400"
+                        ticket.frontBalls.includes(ball)
+                          ? "bg-blue-600 text-white ring-2 ring-yellow-400"
                           : "bg-gray-200 text-gray-600"
                       }`}
                     >
@@ -187,15 +192,20 @@ export function TicketDetail() {
                     </span>
                   ))}
                 </div>
-                <span 
-                  className={`w-10 h-10 flex items-center justify-center rounded-full shadow-md ${
-                    ticket.blueBall === latestDraw.blueBall
-                      ? "bg-blue-600 text-white ring-2 ring-yellow-400"
-                      : "bg-gray-200 text-gray-600"
-                  }`}
-                >
-                  {latestDraw.blueBall}
-                </span>
+                <div className="flex gap-1">
+                  {latestDraw.backBalls.map((ball, i) => (
+                    <span 
+                      key={i}
+                      className={`w-10 h-10 flex items-center justify-center rounded-full shadow-md ${
+                        ticket.backBalls.includes(ball)
+                          ? "bg-amber-500 text-white ring-2 ring-yellow-400"
+                          : "bg-gray-200 text-gray-600"
+                      }`}
+                    >
+                      {ball}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -206,8 +216,7 @@ export function TicketDetail() {
                   <span className="text-lg">恭喜中奖！</span>
                 </div>
                 <div className="text-sm text-gray-600 mb-1">
-                  匹配: {ticket.prize.matchedRed}个红球
-                  {ticket.prize.matchedBlue && " + 蓝球"}
+                  匹配: {ticket.prize.matchedFront}个前区 + {ticket.prize.matchedBack}个后区
                 </div>
                 <div className="text-red-600 text-xl">
                   {ticket.prize.level} - 
