@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { lotteryStore } from "../store/lottery-store";
 import { checkWinning } from "../utils/lottery";
 import { LotteryTicket } from "../types";
-import { Ticket, Trophy, ChevronRight, AlertCircle } from "lucide-react";
+import { Ticket, Trophy, ChevronRight, AlertCircle, Sparkles } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -46,6 +46,11 @@ export function Home() {
     loadTickets();
   };
 
+  const loadDemoTickets = () => {
+    lotteryStore.loadDemoTickets();
+    loadTickets();
+  };
+
   return (
     <div className="space-y-4">
       {/* 统计卡片 */}
@@ -80,7 +85,7 @@ export function Home() {
       </div>
 
       {/* 操作按钮 */}
-      <div className="flex gap-2">
+      <div className="grid grid-cols-3 gap-2">
         <Link to="/upload" className="flex-1">
           <Button className="w-full bg-red-600 hover:bg-red-700">
             <Ticket className="size-4 mr-2" />
@@ -91,10 +96,19 @@ export function Home() {
         <Button 
           onClick={checkAllTickets}
           variant="outline"
-          className="flex-1"
+          className="w-full"
         >
           <AlertCircle className="size-4 mr-2" />
           一键核对
+        </Button>
+
+        <Button
+          onClick={loadDemoTickets}
+          variant="outline"
+          className="w-full"
+        >
+          <Sparkles className="size-4 mr-2" />
+          示例Demo
         </Button>
       </div>
 
